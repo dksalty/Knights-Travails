@@ -9,33 +9,34 @@ const possibleMoves = [
     [-2, 1],
     [-1, 2]
 ] 
-let moves = [];
+const fromStr = from.join()
+let sum
+const visited = new Set([fromStr])
+const queue = [from]
+}
+while(queue.length !== 0){
+const currentPosition = queue.shift()
+ const currentPositionStr = currentPosition.join()
+ const moves = []
+ if(!visited.has(currentPositionStr)){
+ visited.add(currentPositionStr)
+ }
+ for(const move of possibleMoves){
+    
+sum =  [currentPosition[0] + move[0], currentPosition[1] + move[1]]
+if(sum[0] <= 7 && sum[0] >= 0 && sum[1] <= 7 && sum[1] >= 0 ){
+    moves.push(sum)
+}
+ if(currentPosition === to){
 
-
+ }
+ for(const coords of moves){
+queue.push(coords)
+ }
 
 }
+return moves
+}
+console.log(KnightMoves([0,0],[6,5]))
 
-//-target node first  
-//-quickest way to that node from current node
-//-0-7 for x and 0-7 for y
-
-//moves
-                             
-//from 3,3  (x,y)   < x >    ^ y 
-
-//(+1,+2)    (4,5)
-//(+2,+1)    (5,4)
-//(+2,-1)    (5,2)
-//(+1,-2)    (4,1)
-
-//(-1,-2)    (2,1)
-//(-2,-1)    (1,2) 
-//(-2,+1)    (1,4)
-//(-1,+2)    (2,5)
-
-//get to 4,6 from 0,0
-//1,2
-//2,1
-//2,1
-//-1,2
 
