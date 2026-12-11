@@ -11,8 +11,11 @@ export function KnightMoves(from, to) {
   ];
   const fromStr = from.join();
   const toStr = to.join();
+  if (fromStr === toStr) {
+    return [from];
+  }
+  const path = [];
   let sum;
-
   const visited = new Set([fromStr]);
   const queue = [from];
   const parentMap = new Map();
@@ -39,8 +42,17 @@ export function KnightMoves(from, to) {
       break;
     }
   }
-
-  
-  return parentMap.get(toStr);
+  let current = toStr;
+  while (current !== fromStr) {
+    path.push(current);
+    current = parentMap.get(current);
+  }
+  path.push(fromStr);
+  const stringToNumbers = path.map((item) => item.split(",").map(Number));
+  const shortestPath = stringToNumbers.reverse();
+  const pathFormatted = shortestPath
+    .map((inner) => `[${inner.join(", ")}]`)
+    .join(" ");
+  return `You made it in ${stringToNumbers.length - 1} moves! Here's your path: ${pathFormatted}`;
 }
-console.log(KnightMoves([0, 0], [6, 5]));
+console.log(KnightMoves([0, 0], [7, 7]));
